@@ -1,74 +1,73 @@
-# eframe template
+# eframe 模板
 
-[![dependency status](https://deps.rs/repo/github/emilk/eframe_template/status.svg)](https://deps.rs/repo/github/emilk/eframe_template)
-[![Build Status](https://github.com/emilk/eframe_template/workflows/CI/badge.svg)](https://github.com/emilk/eframe_template/actions?workflow=CI)
+[![依赖状态](https://deps.rs/repo/github/emilk/eframe_template/status.svg)](https://deps.rs/repo/github/emilk/eframe_template)
+[![构建状态](https://github.com/emilk/eframe_template/workflows/CI/badge.svg)](https://github.com/emilk/eframe_template/actions?workflow=CI)
 
-This is a template repo for [eframe](https://github.com/emilk/egui/tree/master/crates/eframe), a framework for writing apps using [egui](https://github.com/emilk/egui/).
+这是一个用于 [eframe](https://github.com/emilk/egui/tree/master/crates/eframe) 的模板仓库，eframe 是一个使用 [egui](https://github.com/emilk/egui/) 编写应用的框架。
 
-The goal is for this to be the simplest way to get started writing a GUI app in Rust.
+其目标是成为开始用 Rust 编写 GUI 应用的最简单方式。
 
-You can compile your app natively or for the web, and share it using Github Pages.
+你可以将应用编译为原生应用或 Web 应用，并使用 GitHub Pages 进行分享。
 
-## Getting started
+## 入门
 
-Start by clicking "Use this template" at https://github.com/emilk/eframe_template/ or follow [these instructions](https://docs.github.com/en/free-pro-team@latest/github/creating-cloning-and-archiving-repositories/creating-a-repository-from-a-template).
+首先在 https://github.com/emilk/eframe_template/ 点击“Use this template”，或者按照[这些说明](https://docs.github.com/en/free-pro-team@latest/github/creating-cloning-and-archiving-repositories/creating-a-repository-from-a-template)操作。
 
-Change the name of the crate: Choose a good name for your project, and change the name to it in:
+更改 crate 的名称：为你的项目选择一个好名字，并在以下位置将其改为该名称：
 * `Cargo.toml`
-    * Change the `package.name` from `eframe_template` to `your_crate`.
-    * Change the `package.authors`
+    * 将 `package.name` 从 `eframe_template` 改为 `your_crate`。
+    * 更改 `package.authors`
 * `main.rs`
-    * Change `eframe_template::TemplateApp` to `your_crate::TemplateApp`
+    * 将 `eframe_template::TemplateApp` 改为 `your_crate::TemplateApp`
 * `index.html`
-    * Change the `<title>eframe template</title>` to `<title>your_crate</title>`. optional.
+    * 将 `<title>eframe template</title>` 改为 `<title>your_crate</title>`。可选。
 * `assets/sw.js`
-  * Change the `'./eframe_template.js'` to `./your_crate.js` (in `filesToCache` array)
-  * Change the `'./eframe_template_bg.wasm'` to `./your_crate_bg.wasm` (in `filesToCache` array)
+  * 将 `'./eframe_template.js'` 改为 `./your_crate.js`（在 `filesToCache` 数组中）
+  * 将 `'./eframe_template_bg.wasm'` 改为 `./your_crate_bg.wasm`（在 `filesToCache` 数组中）
 
-Alternatively, you can run `fill_template.sh` which will ask for the needed names and email and perform the above patches for you. This is particularly useful if you clone this repository outside GitHub and hence cannot make use of its
-templating function.
+或者，你可以运行 `fill_template.sh`，它会询问所需的名称和电子邮件，并为你执行上述修改。如果你在 GitHub 之外克隆此仓库，因而无法使用其模板功能，这会特别有用。
 
-### Learning about egui
+### 学习 egui
 
-`src/app.rs` contains a simple example app. This is just to give some inspiration - most of it can be removed if you like.
+`src/app.rs` 包含一个简单的示例应用。这只是为了提供一些灵感——如果你愿意，其中大部分内容都可以删除。
 
-The official egui docs are at <https://docs.rs/egui>. If you prefer watching a video introduction, check out <https://www.youtube.com/watch?v=NtUkr_z7l84>. For inspiration, check out the [the egui web demo](https://emilk.github.io/egui/index.html) and follow the links in it to its source code.
+官方 egui 文档位于 <https://docs.rs/egui>。如果你更喜欢观看视频介绍，请查看 <https://www.youtube.com/watch?v=NtUkr_z7l84>。如需灵感，请查看 [egui Web 演示](https://emilk.github.io/egui/index.html)，并跟随其中的链接查看其源代码。
 
-### Testing locally
+### 本地测试
 
 `cargo run --release`
 
-On Linux you need to first run:
+在 Linux 上，你需要先运行：
 
 `sudo apt-get install libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev`
 
-On Fedora Rawhide you need to run:
+在 Fedora Rawhide 上，你需要运行：
 
 `dnf install clang clang-devel clang-tools-extra libxkbcommon-devel pkg-config openssl-devel libxcb-devel gtk3-devel atk fontconfig-devel`
 
-### Web Locally
+### 本地 Web
 
-You can compile your app to [WASM](https://en.wikipedia.org/wiki/WebAssembly) and publish it as a web page.
+你可以将应用编译为 [WASM](https://en.wikipedia.org/wiki/WebAssembly)，并将其发布为网页。
 
-We use [Trunk](https://trunk-rs.github.io/trunk) to build for web target.
-1. Install the required target with `rustup target add wasm32-unknown-unknown`.
-2. Install Trunk with `cargo install --locked trunk`.
-3. Run `trunk serve` to build and serve on `http://127.0.0.1:8080`. Trunk will rebuild automatically if you edit the project.
-4. Open `http://127.0.0.1:8080/index.html#dev` in a browser. See the warning below.
+我们使用 [Trunk](https://trunk-rs.github.io/trunk) 来构建 Web 目标。
+1. 使用 `rustup target add wasm32-unknown-unknown` 安装所需目标。
+2. 使用 `cargo install --locked trunk` 安装 Trunk。
+3. 运行 `trunk serve`，在 `http://127.0.0.1:8080` 上构建并提供服务。如果你编辑项目，Trunk 会自动重新构建。
+4. 在浏览器中打开 `http://127.0.0.1:8080/index.html#dev`。请参阅下面的警告。
 
-> `assets/sw.js` script will try to cache our app, and loads the cached version when it cannot connect to server allowing your app to work offline (like PWA).
-> appending `#dev` to `index.html` will skip this caching, allowing us to load the latest builds during development.
+> `assets/sw.js` 脚本会尝试缓存我们的应用，并在无法连接到服务器时加载缓存版本，使你的应用可以离线工作（类似 PWA）。
+> 在 `index.html` 后附加 `#dev` 将跳过此缓存，允许我们在开发期间加载最新构建。
 
-### Web Deploy
-1. Just run `trunk build --release`.
-2. It will generate a `dist` directory as a "static html" website
-3. Upload the `dist` directory to any of the numerous free hosting websites including [GitHub Pages](https://docs.github.com/en/free-pro-team@latest/github/working-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-4. we already provide a workflow that auto-deploys our app to GitHub pages if you enable it.
-> To enable Github Pages, you need to go to Repository -> Settings -> Pages -> Source -> set to `gh-pages` branch and `/` (root).
+### Web 部署
+1. 只需运行 `trunk build --release`。
+2. 它会生成一个 `dist` 目录，作为一个“静态 HTML”网站。
+3. 将 `dist` 目录上传到众多免费托管网站中的任意一个，包括 [GitHub Pages](https://docs.github.com/en/free-pro-team@latest/github/working-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
+4. 如果你启用它，我们已经提供了一个工作流，可以自动将我们的应用部署到 GitHub Pages。
+> 要启用 GitHub Pages，你需要转到 Repository -> Settings -> Pages -> Source -> 设置为 `gh-pages` 分支和 `/`（根目录）。
 >
-> If `gh-pages` is not available in `Source`, just create and push a branch called `gh-pages` and it should be available.
+> 如果 `Source` 中没有 `gh-pages`，只需创建并推送一个名为 `gh-pages` 的分支，它就应该会出现。
 >
-> If you renamed the `main` branch to something else (say you re-initialized the repository with `master` as the initial branch), be sure to edit the github workflows `.github/workflows/pages.yml` file to reflect the change
+> 如果你将 `main` 分支重命名为其他名称（比如你以 `master` 作为初始分支重新初始化了仓库），请务必编辑 GitHub 工作流 `.github/workflows/pages.yml` 文件以反映该更改
 > ```yml
 > on:
 >   push:
@@ -76,10 +75,10 @@ We use [Trunk](https://trunk-rs.github.io/trunk) to build for web target.
 >       - <branch name>
 > ```
 
-You can test the template app at <https://emilk.github.io/eframe_template/>.
+你可以在 <https://emilk.github.io/eframe_template/> 测试模板应用。
 
-## Updating egui
+## 更新 egui
 
-As of 2023, egui is in active development with frequent releases with breaking changes. [eframe_template](https://github.com/emilk/eframe_template/) will be updated in lock-step to always use the latest version of egui.
+截至 2023 年，egui 仍在积极开发中，频繁发布带有破坏性变更的版本。[eframe_template](https://github.com/emilk/eframe_template/) 将同步更新，以始终使用最新版本的 egui。
 
-When updating `egui` and `eframe` it is recommended you do so one version at the time, and read about the changes in [the egui changelog](https://github.com/emilk/egui/blob/master/CHANGELOG.md) and [eframe changelog](https://github.com/emilk/egui/blob/master/crates/eframe/CHANGELOG.md).
+更新 `egui` 和 `eframe` 时，建议一次只更新一个版本，并阅读 [egui 变更日志](https://github.com/emilk/egui/blob/master/CHANGELOG.md) 和 [eframe 变更日志](https://github.com/emilk/egui/blob/master/crates/eframe/CHANGELOG.md) 中的变更。
